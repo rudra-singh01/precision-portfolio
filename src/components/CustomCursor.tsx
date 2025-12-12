@@ -9,7 +9,7 @@ export const CustomCursor = () => {
   const cursorY = useMotionValue(-100);
   
   // Smooth spring animation for lag-free following
-  const springConfig = { damping: 25, stiffness: 400, mass: 0.5 };
+  const springConfig = { damping: 20, stiffness: 300, mass: 0.5 };
   const smoothX = useSpring(cursorX, springConfig);
   const smoothY = useSpring(cursorY, springConfig);
 
@@ -72,53 +72,22 @@ export const CustomCursor = () => {
   if (!isVisible) return null;
 
   return (
-    <>
-      {/* Main cursor dot */}
+    <motion.div
+      className="fixed top-0 left-0 pointer-events-none z-[9999]"
+      style={{
+        x: smoothX,
+        y: smoothY,
+        translateX: '-50%',
+        translateY: '-50%',
+      }}
+    >
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference"
-        style={{
-          x: smoothX,
-          y: smoothY,
-          translateX: '-50%',
-          translateY: '-50%',
+        animate={{
+          scale: isHovering ? 1.8 : 1,
         }}
-      >
-        <motion.div
-          animate={{
-            scale: isHovering ? 1.5 : 1,
-            opacity: isHovering ? 0.8 : 1,
-          }}
-          transition={{ duration: 0.15, ease: 'easeOut' }}
-          className="w-3 h-3 bg-white rounded-full"
-        />
-      </motion.div>
-
-      {/* Outer ring */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998]"
-        style={{
-          x: smoothX,
-          y: smoothY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
-      >
-        <motion.div
-          animate={{
-            scale: isHovering ? 2 : 1,
-            opacity: isHovering ? 0.5 : 0.3,
-          }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="w-8 h-8 border border-primary rounded-full"
-        />
-      </motion.div>
-
-      {/* Hide default cursor globally */}
-      <style>{`
-        * {
-          cursor: none !important;
-        }
-      `}</style>
-    </>
+        transition={{ duration: 0.15, ease: 'easeOut' }}
+        className="w-2.5 h-2.5 bg-primary rounded-full shadow-glow"
+      />
+    </motion.div>
   );
 };
