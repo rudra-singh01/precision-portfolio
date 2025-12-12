@@ -14,11 +14,20 @@ export const CustomCursor = () => {
   const smoothY = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Only show on desktop (no touch devices)
+    // Only show on desktop (no touch devices and screen width > 768px)
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice) return;
+    const isSmallScreen = window.innerWidth < 768;
+    
+    if (isTouchDevice || isSmallScreen) {
+      setIsVisible(false);
+      return;
+    }
 
     setIsVisible(true);
+
+    const handleResize = () => {
+      setIsVisible(window.innerWidth >= 768);
+    };
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -37,9 +46,11 @@ export const CustomCursor = () => {
     });
 
     window.addEventListener('mousemove', moveCursor);
+    window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
+      window.removeEventListener('resize', handleResize);
       interactiveElements.forEach((el) => {
         el.removeEventListener('mouseenter', handleMouseEnter);
         el.removeEventListener('mouseleave', handleMouseLeave);
