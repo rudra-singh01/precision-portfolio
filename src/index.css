@@ -4,48 +4,49 @@
 
 @layer base {
   :root {
-    /* Premium Dark Theme - Charcoal + Electric Cyan */
-    --background: 230 20% 6%;
-    --foreground: 210 20% 98%;
+    /* Premium Light Theme - Clean White + Electric Cyan */
+    --background: 210 40% 98%;
+    --foreground: 230 25% 15%;
     
-    --card: 230 18% 10%;
-    --card-foreground: 210 20% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 15%;
     
-    --popover: 230 18% 10%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 15%;
     
-    --primary: 190 100% 50%;
-    --primary-foreground: 230 20% 6%;
+    --primary: 190 100% 40%;
+    --primary-foreground: 0 0% 100%;
     
-    --secondary: 230 15% 15%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 210 30% 94%;
+    --secondary-foreground: 230 25% 25%;
     
-    --muted: 230 15% 18%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 210 30% 92%;
+    --muted-foreground: 215 20% 45%;
     
-    --accent: 190 100% 50%;
-    --accent-foreground: 230 20% 6%;
+    --accent: 190 100% 40%;
+    --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive-foreground: 0 0% 100%;
     
-    --border: 230 15% 18%;
-    --input: 230 15% 18%;
-    --ring: 190 100% 50%;
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 190 100% 40%;
     
     --radius: 0.75rem;
 
-    --sidebar-background: 230 20% 6%;
-    --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 190 100% 50%;
-    --sidebar-primary-foreground: 230 20% 6%;
-    --sidebar-accent: 230 15% 15%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 230 15% 18%;
-    --sidebar-ring: 190 100% 50%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 230 25% 15%;
+    --sidebar-primary: 190 100% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 30% 94%;
+    --sidebar-accent-foreground: 230 25% 25%;
+    --sidebar-border: 210 25% 88%;
+    --sidebar-ring: 190 100% 40%;
   }
 
   .dark {
+    /* Premium Dark Theme - Charcoal + Electric Cyan */
     --background: 230 20% 6%;
     --foreground: 210 20% 98%;
     
@@ -97,10 +98,22 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
+  }
+
+  .dark body,
+  .dark {
     background-image: 
       radial-gradient(ellipse 80% 50% at 50% -20%, hsl(190 100% 50% / 0.08), transparent),
       radial-gradient(ellipse 60% 40% at 100% 100%, hsl(190 100% 50% / 0.05), transparent),
       radial-gradient(ellipse 40% 30% at 0% 80%, hsl(220 100% 60% / 0.05), transparent);
+  }
+
+  :root body,
+  :root:not(.dark) {
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(190 100% 40% / 0.06), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, hsl(190 100% 40% / 0.04), transparent),
+      radial-gradient(ellipse 40% 30% at 0% 80%, hsl(220 100% 50% / 0.03), transparent);
   }
 
   h1, h2, h3, h4, h5, h6 {
