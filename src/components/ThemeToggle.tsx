@@ -11,7 +11,7 @@ export const ThemeToggle = () => {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="relative w-9 h-9 rounded-full"
+      className="relative w-9 h-9 rounded-full hover:bg-primary/10"
     >
       <motion.div
         initial={false}
@@ -23,7 +23,7 @@ export const ThemeToggle = () => {
         transition={{ duration: 0.2 }}
         className="absolute"
       >
-        <Moon className="h-5 w-5 text-primary" />
+        <Moon className="h-5 w-5 text-foreground" />
       </motion.div>
       <motion.div
         initial={false}
@@ -35,7 +35,7 @@ export const ThemeToggle = () => {
         transition={{ duration: 0.2 }}
         className="absolute"
       >
-        <Sun className="h-5 w-5 text-primary" />
+        <Sun className="h-5 w-5 text-foreground" />
       </motion.div>
       <span className="sr-only">Toggle theme</span>
     </Button>
