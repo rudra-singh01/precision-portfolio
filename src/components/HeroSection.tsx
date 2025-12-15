@@ -124,7 +124,7 @@ export const HeroSection = () => {
             </Button>
           </motion.div>
 
-          {/* Stats */}
+          {/* Stats - Fresher appropriate */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -132,9 +132,9 @@ export const HeroSection = () => {
             className="grid grid-cols-3 gap-8 mt-16 pt-16 border-t border-border/50"
           >
             {[
-              { value: '5+', label: 'Years Experience' },
-              { value: '50+', label: 'Projects Completed' },
-              { value: '20+', label: 'Happy Clients' },
+              { value: '10+', label: 'Projects Completed' },
+              { value: '5+', label: 'Certifications' },
+              { value: '100%', label: 'Dedication' },
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}
