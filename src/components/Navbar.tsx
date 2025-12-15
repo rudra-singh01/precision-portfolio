@@ -4,7 +4,7 @@ import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navItems = [
-  { label: 'About', href: '#hero' },
+  { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
@@ -55,7 +55,7 @@ export const Navbar = () => {
                 handleNavClick('#hero');
               }}
             >
-              Alex Chen
+              Rudra Singh
             </motion.a>
 
             {/* Desktop Navigation */}
