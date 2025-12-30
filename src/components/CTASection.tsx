@@ -104,10 +104,10 @@ export const CTASection = () => {
           >
             Or reach out directly at{' '}
             <a 
-              href="mailto:alex@example.com" 
+              href="mailto:dev.rudra812006@gmail.com" 
               className="text-primary hover:underline transition-colors"
             >
-              alex@example.com
+              dev.rudra812006@gmail.com
             </a>
           </motion.p>
         </motion.div>

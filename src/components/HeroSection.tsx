@@ -83,7 +83,7 @@ export const HeroSection = () => {
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight mb-6"
           >
             <span className="block text-foreground">Transforming Data</span>
-            <span className="block gradient-text">Into Insights</span>
+            <span className="block gradient-text pb-4">Into Insights</span>
           </motion.h1>
 
           {/* Subheading */}
@@ -158,7 +158,7 @@ export const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-16 left-1/2 -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

@@ -34,7 +34,7 @@ export const Footer = () => {
               if (element) element.scrollIntoView({ behavior: 'smooth' });
             }}
           >
-            Alex Chen
+            Rudra Singh
           </motion.a>
 
           {/* Social Links */}
@@ -91,7 +91,7 @@ export const Footer = () => {
             transition={{ delay: 0.5 }}
             className="flex items-center gap-2 text-sm text-muted-foreground"
           >
-            <span>© 2024 Alex Chen. Made with</span>
+            <span>© 2024 Rudra Singh. Made with</span>
             <Heart className="w-4 h-4 text-primary fill-primary" />
             <span>and lots of data.</span>
           </motion.div>

@@ -179,7 +179,7 @@ export const ProjectsSection = () => {
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2, type: 'spring' }}
-                  className={`absolute top-8 hidden lg:flex items-center justify-center w-4 h-4 bg-primary rounded-full glow-primary-subtle ${
+                  className={`absolute top-[25.5px] z-10 hidden lg:flex items-center justify-center w-4 h-4 bg-primary rounded-full glow-primary-subtle ${
                     index % 2 === 0 ? '-right-[2.5rem]' : '-left-[2.5rem]'
                   }`}
                 >
