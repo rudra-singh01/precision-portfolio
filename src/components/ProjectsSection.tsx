@@ -6,39 +6,30 @@ import { Button } from '@/components/ui/button';
 const projects = [
   {
     id: 1,
-    title: 'Sales Analytics Dashboard',
-    description: 'Comprehensive Power BI dashboard tracking $50M+ in annual revenue with real-time KPIs, trend analysis, and predictive forecasting.',
-    image: '/placeholder.svg',
-    tags: ['Power BI', 'DAX', 'SQL', 'Azure'],
-    metrics: '40% faster reporting',
-    year: '2024',
+    title: 'ola Analytics Dashboard',
+    description: 'Built a Power BI dashboard to analyse OLA ride bookings, cancellations, revenue trends, and customer ratings. Evaluated booking success rates, driver vs customer cancellations, vehicle-type performance, and daily demand patterns using DAX and Power Query for operational and revenue insights.',
+    image: 'https://ik.imagekit.io/e2chvlkmnb/Ola-Dasgboard-Screenshot.png',
+    tags: ['Power BI', 'DAX', 'SQL'],
+    metrics: 'analysis',
+    year: '2025',
   },
   {
     id: 2,
-    title: 'Customer Churn Prediction',
-    description: 'Machine learning model achieving 87% accuracy in predicting customer churn, enabling proactive retention strategies.',
-    image: '/placeholder.svg',
+    title: 'Banking Analytics Dashboard',
+    description: 'Developed an interactive Banking Analytics Dashboard to monitor loan and deposit portfolios, analysing NPL ratios, delinquency ageing, concentration risk, CASA ratio, deposit inflows/outflows, and maturity profiles. Enabled branch, product, and customer-level drill-downs to support credit risk, liquidity, and portfolio performance analysis.',
+    image: 'https://ik.imagekit.io/e2chvlkmnb/Banking-dashbaord.png',
     tags: ['Python', 'Scikit-learn', 'Pandas', 'Tableau'],
-    metrics: '23% reduction in churn',
-    year: '2024',
+    metrics: 'analysis',
+    year: '2025',
   },
   {
     id: 3,
-    title: 'Supply Chain Optimization',
-    description: 'End-to-end ETL pipeline and dashboard for supply chain analytics, reducing inventory costs through demand forecasting.',
-    image: '/placeholder.svg',
-    tags: ['Python', 'SQL', 'Airflow', 'BigQuery'],
-    metrics: '$2M cost savings',
-    year: '2023',
-  },
-  {
-    id: 4,
-    title: 'Marketing ROI Analysis',
-    description: 'Attribution modeling dashboard tracking multi-channel marketing performance and optimizing ad spend allocation.',
-    image: '/placeholder.svg',
-    tags: ['Google Analytics', 'Python', 'Looker', 'BigQuery'],
-    metrics: '35% improved ROI',
-    year: '2023',
+    title: 'Blinkit Analytics Dashboard',
+    description: 'Developed a Power BI dashboard to analyse Blinkit’s retail sales performance, tracking total sales, average sales, item volume, and customer ratings. Evaluated outlet performance by location, size, and type, along with item-category contribution and historical sales trends to support data-driven retail decisions.',
+    image: 'https://ik.imagekit.io/e2chvlkmnb/Blinkit-dashbaord.png',
+    tags: ['Python', 'SQL', 'Pandas', 'Google Colab'],
+    metrics: 'analysis',
+    year: '2025',
   },
 ];
 
@@ -62,9 +53,17 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
       <div className="card-premium overflow-hidden group">
         {/* Image */}
         <div className="relative h-48 sm:h-56 overflow-hidden bg-secondary">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-cyan-500/20" />
+          {/* Project Image */}
+          <img
+            src={project.image}
+            alt={project.title}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {/* Gradient overlay for better text visibility */}
+          <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-gray-900/40 to-black/50" />
+          {/* Project ID overlay */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-6xl font-heading font-bold text-primary/20">
+            <div className="text-6xl font-heading font-bold text-white/40 drop-shadow-lg">
               0{project.id}
             </div>
           </div>
@@ -89,12 +88,12 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
               {project.metrics}
             </span>
           </div>
-          
+
           <h3 className="text-xl font-heading font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
             {project.title}
           </h3>
-          
-          <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+
+          <p className="text-sm text-muted-foreground mb-4 line-clamp-2 group-hover:line-clamp-none transition-all duration-300">
             {project.description}
           </p>
 
@@ -117,7 +116,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
 export const ProjectsSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -146,7 +145,7 @@ export const ProjectsSection = () => {
             Featured Projects
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A selection of data analytics projects showcasing my expertise in 
+            A selection of data analytics projects showcasing my expertise in
             transforming complex data into actionable business insights.
           </p>
         </motion.div>
@@ -154,7 +153,7 @@ export const ProjectsSection = () => {
         {/* Timeline Container */}
         <div className="relative">
           {/* Vertical Timeline Line - Desktop */}
-          <div 
+          <div
             ref={timelineRef}
             className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-border hidden lg:block"
           >
@@ -169,9 +168,8 @@ export const ProjectsSection = () => {
             {projects.map((project, index) => (
               <div
                 key={project.id}
-                className={`relative lg:w-[calc(50%-2rem)] ${
-                  index % 2 === 0 ? 'lg:ml-0' : 'lg:ml-auto'
-                }`}
+                className={`relative lg:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'lg:ml-0' : 'lg:ml-auto'
+                  }`}
               >
                 {/* Timeline Node - Desktop */}
                 <motion.div
@@ -179,9 +177,8 @@ export const ProjectsSection = () => {
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2, type: 'spring' }}
-                  className={`absolute top-[25.5px] z-10 hidden lg:flex items-center justify-center w-4 h-4 bg-primary rounded-full glow-primary-subtle ${
-                    index % 2 === 0 ? '-right-[2.5rem]' : '-left-[2.5rem]'
-                  }`}
+                  className={`absolute top-[25.5px] z-10 hidden lg:flex items-center justify-center w-4 h-4 bg-primary rounded-full glow-primary-subtle ${index % 2 === 0 ? '-right-[2.5rem]' : '-left-[2.5rem]'
+                    }`}
                 >
                   <div className="w-2 h-2 bg-background rounded-full" />
                 </motion.div>
@@ -192,9 +189,8 @@ export const ProjectsSection = () => {
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3, duration: 0.4 }}
-                  className={`absolute top-[2.1rem] hidden lg:block h-px w-8 bg-primary/50 origin-${index % 2 === 0 ? 'left' : 'right'} ${
-                    index % 2 === 0 ? '-right-8' : '-left-8'
-                  }`}
+                  className={`absolute top-[2.1rem] hidden lg:block h-px w-8 bg-primary/50 origin-${index % 2 === 0 ? 'left' : 'right'} ${index % 2 === 0 ? '-right-8' : '-left-8'
+                    }`}
                 />
 
                 <ProjectCard project={project} index={index} />

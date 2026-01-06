@@ -8,11 +8,32 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react"
+import Lenis from 'lenis'
+import { useEffect } from "react";
+
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
+const App = () => {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+  return <QueryClientProvider client={queryClient}>
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <TooltipProvider>
         <Toaster />
@@ -27,8 +48,8 @@ const App = () => (
       </TooltipProvider>
     </ThemeProvider>
     <SpeedInsights />
-    <Analytics/>
+    <Analytics />
   </QueryClientProvider>
-);
+};
 
 export default App;
