@@ -31,6 +31,33 @@ const projects = [
     metrics: 'analysis',
     year: '2025',
   },
+  {
+    id: 4,
+    title: 'E-commerce Store Analysis',
+    description: 'Analysed 10,000+ e-commerce orders using Python to uncover monthly sales trends, profit patterns, and category-level performance. Engineered features such as category groupings and monthly sales bands, and built visualisations (bar, line, and pie charts) to communicate profit margins and sales insights.',
+    image: 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
+    tags: ['Python', 'Pandas', 'Matplotlib'],
+    metrics: '10,000+ orders',
+    year: '2026',
+  },
+  {
+    id: 5,
+    title: 'Airbnb Analysis Dashboard',
+    description: 'Queried and joined two large tables spanning over 2,00,000+ rows across 2 years and 10 cities using optimised SQL joins to build consistent analysis-ready datasets. Built 10 dynamic Power BI measures and KPIs, and designed multipage dashboards for drill-down analysis by region, reviews, and cities.',
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80',
+    tags: ['SQL', 'Power BI'],
+    metrics: '2,00,000+ rows',
+    year: '2026',
+  },
+  {
+    id: 6,
+    title: 'Customer Churn Analysis',
+    description: 'Conducted EDA on customer datasets using Python and Pandas to identify churn drivers and behavioural patterns, then cleaned, transformed, and engineered features for analysis-ready data. Built visualisations with Matplotlib and Seaborn (including heatmaps and distribution plots) to communicate churn trends and support data-driven retention strategies.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    tags: ['Python', 'Pandas', 'EDA', 'Matplotlib', 'Seaborn'],
+    metrics: 'retention insights',
+    year: '2026',
+  },
 ];
 
 const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: number }) => {

@@ -92,7 +92,7 @@ export const Navbar = () => {
                   asChild
                 >
                   <motion.a
-                    href="https://ik.imagekit.io/e2chvlkmnb/Rudra.Resume.pdf"
+                    href="https://ik.imagekit.io/i68f0rpru/Rudra_Singh_Resume.pdf"
                     download="Rudra_Singh_Resume.pdf"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

@@ -8,38 +8,57 @@ import {
   BarChart3
 } from 'lucide-react';
 
-const skills = [
+const coreSkills = [
   {
-    name: 'MySQL',
+    name: 'SQL (MySQL)',
     icon: Database,
-    level: 85,
-    description: 'Database querying and management',
-    color: 'from-blue-500 to-cyan-500',
-  },
-  {
-    name: 'Excel',
-    icon: FileSpreadsheet,
     level: 90,
-    description: 'Advanced formulas, pivot tables, VBA',
-    color: 'from-emerald-500 to-green-500',
-  },
-  {
-    name: 'Power BI',
-    icon: BarChart3,
-    level: 80,
-    description: 'Interactive dashboards & reports',
-    color: 'from-amber-500 to-yellow-500',
+    description: 'Optimised joins, data modeling, and large dataset querying',
+    color: 'from-blue-500 to-cyan-500',
   },
   {
     name: 'Python',
     icon: Code2,
-    level: 75,
-    description: 'Data analysis with Pandas, NumPy',
+    level: 90,
+    description: 'EDA, feature engineering, and analytics workflows',
     color: 'from-violet-500 to-purple-500',
+  },
+  {
+    name: 'Power BI',
+    icon: BarChart3,
+    level: 88,
+    description: 'Interactive dashboards, KPIs, and business storytelling',
+    color: 'from-amber-500 to-yellow-500',
+  },
+  {
+    name: 'Excel',
+    icon: FileSpreadsheet,
+    level: 85,
+    description: 'Advanced formulas, pivot tables, and reporting support',
+    color: 'from-emerald-500 to-green-500',
   },
 ];
 
-const SkillCard = ({ skill, index }: { skill: typeof skills[0]; index: number }) => {
+const skillCategories = [
+  {
+    title: 'Data Analysis & Programming',
+    items: ['Python', 'Pandas', 'NumPy', 'EDA', 'Feature Engineering', 'Google Colab'],
+  },
+  {
+    title: 'Visualization & BI',
+    items: ['Power BI', 'DAX', 'Power Query', 'Matplotlib', 'Seaborn', 'Tableau'],
+  },
+  {
+    title: 'Databases & Querying',
+    items: ['SQL', 'MySQL', 'Data Cleaning', 'Data Transformation', 'Dataset Joining'],
+  },
+  {
+    title: 'Business & Reporting',
+    items: ['KPI Design', 'Dashboard Design', 'Trend Analysis', 'Profit Analysis', 'Retention Analysis'],
+  },
+];
+
+const SkillCard = ({ skill, index }: { skill: typeof coreSkills[0]; index: number }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-50px' });
 
@@ -128,27 +147,54 @@ export const SkillsSection = () => {
             Skills & <span className="gradient-text">Technologies</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Proficient in essential data analysis tools to extract insights, 
-            create visualizations, and drive data-informed decisions.
+            A professional analytics toolkit spanning data extraction, transformation,
+            visualization, and business-focused insight generation.
           </p>
         </motion.div>
 
-        {/* Skills Grid */}
+        {/* Core Skills Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
+          {coreSkills.map((skill, index) => (
             <SkillCard key={skill.name} skill={skill} index={index} />
           ))}
         </div>
+
+        {/* All Skills by Category */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-12 grid md:grid-cols-2 gap-6"
+        >
+          {skillCategories.map((category) => (
+            <div key={category.title} className="card-premium p-6">
+              <h3 className="text-lg font-heading font-semibold text-foreground mb-4">
+                {category.title}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {category.items.map((item) => (
+                  <span
+                    key={item}
+                    className="text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground border border-border/60"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </motion.div>
 
         {/* Additional info */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          transition={{ duration: 0.6, delay: 0.75 }}
           className="mt-16 text-center"
         >
           <p className="text-muted-foreground">
-            <span className="text-foreground font-medium">Always learning</span> — Currently exploring advanced analytics and machine learning techniques.
+            <span className="text-foreground font-medium">Professional focus:</span> solving
+            business problems through clean data workflows, clear dashboards, and actionable insights.
           </p>
         </motion.div>
       </div>
