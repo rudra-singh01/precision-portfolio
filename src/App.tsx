@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
@@ -8,28 +9,12 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react"
-import Lenis from 'lenis'
-import { useEffect } from "react";
 
 
 const queryClient = new QueryClient();
 
 const App = () => {
-  useEffect(() => {
-    const lenis = new Lenis();
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-  return <QueryClientProvider client={queryClient}>
+  return <MotionConfig reducedMotion="user"><QueryClientProvider client={queryClient}>
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <TooltipProvider>
         <Toaster />
@@ -45,7 +30,7 @@ const App = () => {
     </ThemeProvider>
     <SpeedInsights />
     <Analytics />
-  </QueryClientProvider>
+  </QueryClientProvider></MotionConfig>
 };
 
 export default App;

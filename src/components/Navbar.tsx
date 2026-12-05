@@ -1,177 +1,80 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Download } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { ThemeToggle } from './ThemeToggle';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 
 const navItems = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Toolkit', href: '#toolkit' },
+  { label: 'Selected work', href: '#selected-work' },
 ];
 
-export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+type NavbarProps = {
+  theme: 'light' | 'dark';
+  onToggleTheme: (event: React.MouseEvent<HTMLButtonElement>) => void;
+};
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNavClick = (href: string) => {
-    setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-          ? 'bg-background/80 backdrop-blur-xl border-b border-border'
-          : 'bg-transparent'
-          }`}
-      >
-        <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <motion.a
-              href="#hero"
-              className="text-xl font-heading font-bold gradient-text"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('#hero');
-              }}
-            >
-              Rudra Singh
-            </motion.a>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
-              {navItems.map((item, index) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * index, duration: 0.5 }}
-                  className="relative text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 group"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                >
-                  {item.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-                </motion.a>
-              ))}
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="flex items-center gap-2"
-              >
-                <ThemeToggle />
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-2 border-primary/50 hover:border-primary hover:bg-primary/5 text-foreground hover:text-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
-                  asChild
-                >
-                  <motion.a
-                    href="https://ik.imagekit.io/i68f0rpru/Rudra_Singh_Resume.pdf"
-                    download="Rudra_Singh_Resume.pdf"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2"
-                  >
-                    <Download className="w-4 h-4" />
-                    Resume
-                  </motion.a>
-                </Button>
-              </motion.div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <motion.button
-              className="md:hidden p-2 text-foreground"
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </motion.button>
-          </div>
+    <header className="site-header">
+      <nav className="nav-shell" aria-label="Main navigation">
+        <a className="wordmark" href="#hero" onClick={() => setMenuOpen(false)}>
+          RS<span>.</span>
+        </a>
+        <div className="nav-links">
+          {navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         </div>
-      </motion.nav>
-
-      {/* Mobile Menu */}
+        <a className="nav-contact" href="#contact">
+          Let’s talk <ArrowUpRight size={14} />
+        </a>
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          data-cursor="THEME"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              className="theme-toggle-icon"
+              key={theme}
+              initial={{ opacity: 0, rotate: -35, scale: 0.7 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, rotate: 35, scale: 0.7 }}
+              transition={{ duration: 0.2 }}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </motion.span>
+          </AnimatePresence>
+          <span>{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+        </button>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+      </nav>
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            className="mobile-nav"
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl pt-24 md:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
           >
-            <div className="container mx-auto px-6">
-              <div className="flex flex-col gap-6">
-                {navItems.map((item, index) => (
-                  <motion.a
-                    key={item.label}
-                    href={item.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 * index }}
-                    className="text-2xl font-heading font-semibold text-foreground"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href);
-                    }}
-                  >
-                    {item.label}
-                  </motion.a>
-                ))}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                >
-                  <Button
-                    variant="outline"
-                    className="w-full gap-2 border-primary/50 hover:border-primary hover:bg-primary/5 text-foreground hover:text-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
-                    asChild
-                  >
-                    <motion.a
-                      href="https://ik.imagekit.io/e2chvlkmnb/Rudra.Resume.pdf"
-                      download="Rudra_Singh_Resume.pdf"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="flex items-center gap-2"
-                    >
-                      <Download className="w-4 h-4" />
-                      Download Resume
-                    </motion.a>
-                  </Button>
-                </motion.div>
-              </div>
-            </div>
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
+            ))}
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact <ArrowUpRight size={15} /></a>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 };
